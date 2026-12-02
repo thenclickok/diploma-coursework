@@ -40,13 +40,26 @@ const FilmList = () => {
       const filtered = filteredFilms.filter(film => film.vote_average >= rating);
       setFilms(filtered);
     }
+  };
 
+  const handleSort = (sortBy) => {
+    const sortedFilms = [...films].sort((a, b) => { // opened the films array to create a new sorted array, so the original films array is not mutated
+      if (sortBy === "date") {
+        return new Date(b.release_date) - new Date(a.release_date); // newest releases first
+      }
+      if (sortBy === "rating") {
+        return b.vote_average - a.vote_average;
+      }
+      return 0; // no sorting if sortBy is not recognised
+    });  
+
+    setFilms(sortedFilms);
   };
 
 
   return (
     <div>
-      <SearchBar onFilter={handleFilter} rating={givenRating} />
+      <SearchBar onFilter={handleFilter} rating={givenRating} onSort={handleSort}/>
     <div>{films.length > 0 ? (films.map((film)=>(<FilmCard key={film.id} film={film}/>))) : (<p>No Matching Films Found</p>)}</div>
     </div>
   )

@@ -1,21 +1,34 @@
 import "./SearchBar.css";
+import PropTypes from "prop-types";
 
-const SearchBar = ({ onFilter, rating }) => {
+const SearchBar = ({ onFilter, rating, onSort, ratingOptions = [8, 7, 6] /*this array just holds the rating options for the list items in the filter feature*/}) => {
   return (
     <div className="search-bar">
         <label htmlFor="film-filter">Filter by Rating:</label>
         <ul className="film-filter" id="film-filter">
-            <li className={ rating == 8 ? "filter-item active" : "filter-item"} onClick={() => onFilter(8)}>8+</li>
-            <li className={ rating == 7 ? "filter-item active" : "filter-item"} onClick={() => onFilter(7)}>7+</li>
-            <li className={ rating == 6 ? "filter-item active" : "filter-item"} onClick={() => onFilter(6)}>6+</li>
+            {
+                ratingOptions.map((ratingOption) => (
+                    <li key={ratingOption} className={ rating == ratingOption ? "filter-item active" : "filter-item"} onClick={() => onFilter(ratingOption)}> {ratingOption}+ </li>
+                ))
+            }
         </ul>
         <label htmlFor="sorting">Sort by Date or Rating:</label>
-        <select name="sorting" id="sorting" className="film-sorting">
+        <select name="sorting" id="sorting" className="film-sorting" onChange={(e) => onSort(e.target.value)}>
+            <option value="">Sort by...</option>
             <option value="date">Date</option>
             <option value="rating">Rating</option>
         </select>
     </div> 
   )
+};
+
+/* PropTypes is an external library used to validate the data types 
+(and required status) of props passed into this component*/
+SearchBar.propTypes = { 
+    onFilter: PropTypes.func.isRequired, 
+    rating: PropTypes.number.isRequired, 
+    onSort: PropTypes.func.isRequired, 
+    ratingOptions: PropTypes.arrayOf(PropTypes.number),
 };
 
 export default SearchBar;
