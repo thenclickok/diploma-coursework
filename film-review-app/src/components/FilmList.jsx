@@ -60,7 +60,7 @@ const FilmList = () => {
   return (
     <div>
       <SearchBar onFilter={handleFilter} rating={givenRating} onSort={handleSort}/>
-    <div>{films.length > 0 ? (films.map((film)=>(<FilmCard key={film.id} film={film}/>))) : (<p>No Matching Films Found</p>)}</div>
+    <div className="film-display" >{films.length > 0 ? (films.map((film)=>(<FilmCard key={film.id} film={film}/>))) : (<p>No Matching Films Found</p>)}</div>
     </div>
   )
 };

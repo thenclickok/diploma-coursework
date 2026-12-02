@@ -1,10 +1,14 @@
 .film-container {
+    display: flex;
+    flex-direction: column;
     max-width: 500px;
+    width: 100%;
     text-align: center;
     margin: 0 auto;
 }
 
 .film-container h3 {
+    margin: auto 0;
     padding: 40px 0 10px 0;
     font-size: 22px;
     text-transform: uppercase;
@@ -13,6 +17,7 @@
 .poster-wrapper {
     position: relative;
     width: 100%;
+    margin-top: auto;
     overflow: hidden;
     border-radius: 8px;
 }
