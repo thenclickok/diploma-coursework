@@ -8,6 +8,16 @@ const projects = [
     image: firstReactAppImg,
     liveUrl: "https://react-essentials-application.netlify.app/",
   },
-  {},
-  {},
+  {
+    title: "Job Board",
+    description:
+    image:
+    liveUrl:
+  },
+  {
+    title:
+    description:
+    image:
+    liveUrl:
+  },
 ];
