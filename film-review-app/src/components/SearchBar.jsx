@@ -4,8 +4,8 @@ import PropTypes from "prop-types";
 const SearchBar = ({ onFilter, rating, onSort, ratingOptions = [8, 7, 6] /*this array just holds the rating options for the list items in the filter feature*/}) => {
   return (
     <div className="search-bar">
-        <label htmlFor="film-filter">Filter by Rating:</label>
-        <ul className="film-filter" id="film-filter">
+        <span id="film-filter-label">Filter by Rating:</span>
+        <ul className="film-filter" id="film-filter" aria-labelledby="film-filter-label">
             {
                 ratingOptions.map((ratingOption) => (
                     <li key={ratingOption} className={ rating == ratingOption ? "filter-item active" : "filter-item"} onClick={() => onFilter(ratingOption)}> {ratingOption}+ </li>
