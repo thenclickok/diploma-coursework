@@ -1,6 +1,9 @@
 import firstReactAppImg from "./assets/my-first-react-app.png";
 import jobBoardImg from "./assets/job-board.png";
 import tailwindCardImg from "./assets/tailwind-card-app.png";
+import passwordGeneratorImg from "./assets/password-generator.png";
+import filmReviewAppImg from "./assets/film-review-app.png";
+import investmentCalcProjectImg from "./assets/investment-calculator.png";
 
 const projects = [
   {
@@ -23,5 +26,26 @@ const projects = [
       "A responsive card generator styled with Tailwind CSS, featuring a light/dark mode theme toggle and a controlled form to dynamically render custom cards with images, descriptions, and call-to-action buttons.",
     image: tailwindCardImg,
     liveUrl: "https://tailwind-card-app.netlify.app/",
+  },
+  {
+    title: "Password Generator",
+    description:
+      "A customisable password generator powered by a custom React hook, allowing users to configure password length and character complexity while receiving real-time strength feedback and instant clipboard copy functionality.",
+    image: passwordGeneratorImg,
+    liveUrl: "https://pw-generator-project.netlify.app/",
+  },
+  {
+    title: "Film Review App",
+    description:
+      "A responsive movie discovery app powered by the TMDB REST API, featuring dynamic rating filters, sorting by release date or score, detailed film cards, and PropTypes data validation.",
+    image: filmReviewAppImg,
+    liveUrl: "https://film-review-app.netlify.app/",
+  },
+  {
+    title: "Money Builder (Investment Calculator) App",
+    description:
+      "An interactive investment growth calculator featuring multi-currency formatting (GBP, USD, EUR), monthly and yearly projection toggles, a Chart.js growth graph, and one-click PDF report generation.",
+    image: investmentCalcProjectImg,
+    liveUrl: "https://investment-calc-project.netlify.app/",
   },
 ];
