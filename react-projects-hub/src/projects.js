@@ -3,8 +3,9 @@ import jobBoardImg from "./assets/job-board.png";
 import tailwindCardImg from "./assets/tailwind-card-app.png";
 import passwordGeneratorImg from "./assets/password-generator.png";
 import filmReviewAppImg from "./assets/film-review-app.png";
-import investmentCalcProjectImg from "./assets/investment-calculator.png";
+import investmentCalcProjectImg from "./assets/investment-calc-project.png";
 
+/*the \n in the title of the investment calculator project forces a line break in the card title (with tailwind's "whitespace-pre-line on the h3 element) */
 const projects = [
   {
     title: "My First React App",
@@ -42,10 +43,12 @@ const projects = [
     liveUrl: "https://film-review-app.netlify.app/",
   },
   {
-    title: "Money Builder (Investment Calculator) App",
+    title: "Money Builder\n(Investment Calculator)",
     description:
       "An interactive investment growth calculator featuring multi-currency formatting (GBP, USD, EUR), monthly and yearly projection toggles, a Chart.js growth graph, and one-click PDF report generation.",
     image: investmentCalcProjectImg,
     liveUrl: "https://investment-calc-project.netlify.app/",
   },
 ];
+
+export default projects;
