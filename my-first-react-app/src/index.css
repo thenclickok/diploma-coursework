@@ -161,12 +161,16 @@ body {
   align-items: center;
   justify-content: center;
   margin: 10px auto;
-  font-size: 24px;
+}
+
+.JobBoard h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
 }
 
 .JobBoard p {
-  font-size: 18px;
-  margin: 6px 0 0;
+  font-size: 15px;
+  margin: 4px 0;
 }
 
 /* shared card sizing */
@@ -556,7 +560,6 @@ body {
 }
 
 
-
 /* tablet and desktop media queries */
 
 @media only screen and (min-width: 700px) {
@@ -575,14 +578,20 @@ body {
   }
 
   .JobBoard {
-    padding: 50px;
-    width: 320px;
-    height: 320px;
-    font-size: 36px;
+    padding: 40px;
+    width: 380px;
+    height: 380px;
+    max-width: none;
+    max-height: none;
+  }
+
+  .JobBoard h1 {
+    font-size: 38px;
+    margin: 0 0 12px;
   }
 
   .JobBoard p {
-    font-size: 26px;
+    font-size: 20px;
   }
 
   .profile-cards-container {
