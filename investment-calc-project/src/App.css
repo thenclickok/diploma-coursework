@@ -1,8 +1,14 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body{
   background-color: #5f5f5f;
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
 /* Header component */
@@ -10,6 +16,7 @@ body{
 #header {
   text-align: center;
   margin: 3rem auto;
+  padding: 0 1rem;
   }
   
 #header img {
@@ -27,6 +34,7 @@ body{
 
 #user-input {
   padding: 1rem;
+  width: calc(100% - 2rem);
   max-width: 30rem;
   margin: 2rem auto;
   border-radius: 4px;
@@ -37,11 +45,13 @@ body{
   display: flex;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .input-group label {
+  display: block;
   font-weight: bold;
+  margin-bottom: 0.25rem;
 }
 
 .input-group input {
@@ -68,10 +78,13 @@ body{
 
 .currency-selection p {
   font-weight: bold;
+  margin: 0;
 }
 
 .segmented-control {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   width: fit-content;
   background-color:#969696;
   padding: 6px;
@@ -91,7 +104,8 @@ body{
 }
 
 .segment-button {
-  padding: 6px 16px;
+  display: inline-block;
+  padding: 6px 14px;
   border-radius: 20px;
   transition: all 0.2s ease-in-out;
   color: #4b5563;
@@ -134,6 +148,7 @@ input:focus-visible {
 
 .view-toggle {
   display: inline-flex;
+  max-width: 100%;
   background-color: white;
   border: 1px solid lightgray;
   border-radius: 20px; 
@@ -142,7 +157,7 @@ input:focus-visible {
 .view-toggle button {
   background: transparent;
   border: none;
-  padding: 10px 20px;
+  padding: 10px 18px;
   color: darkgray;
   border-radius: 20px;
   cursor: pointer;
@@ -170,7 +185,7 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 2rem 0;
+  padding: 2rem 1rem;
 }
 
 .spinner {
@@ -188,8 +203,9 @@ input:focus-visible {
   font-weight: bold;
   color: #1d4ed8;
   background-color: white;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 1.5rem;
   border-radius: 8px;
+  text-align: center;
 }
 
 @keyframes spin {
@@ -201,17 +217,25 @@ input:focus-visible {
 
 /* OutputData */
 
+.table-container {
+  width: calc(100% - 2rem);
+  max-width: 800px;
+  margin: 2rem auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  background-color: white;
 }
 
 th, td {
   border: 1px solid #ddd;
   padding: 8px;
   text-align: right;
+  white-space: nowrap;
 }
 
 th {
@@ -239,17 +263,19 @@ tr:nth-child(even) {
 /* Graph */
 
 .graph {
+  width: calc(100% - 2rem);
   max-width: 800px;
   margin: 3rem auto;
   padding: 1rem;
   background-color: white;
 }
 
-/* Button styling (readymade coursework CSS option */
+/* Button styling */
 
-.button{
-  height: 30px;
+.button {
+  height: 36px;
   width: 200px;
+  max-width: calc(100% - 2rem);
   background-color: #363636;
   font-family: 'Times New Roman', Times, serif;
   font-weight: bold;
@@ -270,3 +296,28 @@ tr:nth-child(even) {
   box-shadow: 2px 2px;
 }
 
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  #header {
+    margin: 1.5rem auto;
+  }
+
+  .input-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .input-group input {
+    width: 100%;
+  }
+
+  .spinner-text {
+    font-size: 1.25rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .graph {
+    padding: 0.5rem;
+  }
+}

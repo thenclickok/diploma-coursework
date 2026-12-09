@@ -11,6 +11,7 @@ const OutputData = ({ data, currency, timeframe = "yearly" }) => {
   const isMonthly = timeframe === "monthly";
 
   return (
+    <div className="table-container">
     <table id="result">{/*table to display result with monthly or yearly view*/}
         <thead>
             <tr>
@@ -51,6 +52,7 @@ const OutputData = ({ data, currency, timeframe = "yearly" }) => {
             </tr>
         </tfoot>
     </table>
+    </div>
   )
 }
 
