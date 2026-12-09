@@ -14,6 +14,13 @@
     text-transform: uppercase;
 }
 
+@media (max-width: 480px) {
+    .film-container h3 {
+        padding: 20px 0 8px 0;
+        font-size: 18px;
+    }
+}
+
 .poster-wrapper {
     position: relative;
     width: 100%;
@@ -33,18 +40,20 @@
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 16px;
-    background: rgba(0, 0, 0, 0.7); /*let a little of poster image show through but mostly black background*/
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.85); /*let a little of poster image show through but mostly black background*/
     color: #ffffff;
     text-align: left;
-    max-height: 50%; /*don't cover top half of image with text*/
+    max-height: 55%; /*don't cover top half of image with text*/
     overflow-y: auto; /*scrollbar only if overview is too long*/
 }
 
 .film-stats p {
-    margin: 0 0 8px 0;
+    padding: 0; /* Overrides the 10px padding from .main-content p */
+    margin: 0 0 6px 0;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.45;
+    color: #f3f4f6;
 }
 
 .film-stats p:last-child {
