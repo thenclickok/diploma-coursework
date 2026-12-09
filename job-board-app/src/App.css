@@ -1,22 +1,25 @@
-/*Page layout*/
+/* Page layout */
 
 .App {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/*Page buttons*/
+/* Page buttons */
 
 .button {
     display: flex;
     justify-content: center;
+    align-items: center;
     margin: 10px auto;
     background-color: rgb(250, 250, 109);
     border: 2px solid black;
     border-radius: 5px;
-    padding: 5px 10px;
+    padding: 8px 14px;
     font-weight: bold;
+    font-size: 16px;
     box-shadow: 4px 4px black;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
     cursor: pointer;
@@ -24,58 +27,55 @@
 
 .button:active {
     transform: translateY(2px);
-    box-shadow: 1px 1px;
+    box-shadow: 1px 1px black;
 }
 
 .button:hover {
     background-color: yellowgreen;
 }
 
-/*Options Container*/
-
+/* Options Container */
 .options-container {
     display: flex;
     justify-content: center;
-    align-items: stretch; /* Cards stretch to equal height */
-    gap: 20px; /* Clean gap between three cards */
+    align-items: stretch;
+    gap: 20px;
     padding: 20px;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.filter-jobs {
-    border: 2px solid black;
-    border-radius: 8px;
-    padding: 16px;
-    flex: 1;
-    min-width: 200px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: rgb(237, 231, 231);
-}
-
-.filter-jobs input {
-    border: 1px solid black;
-    border-radius: 5px;
-    padding: 8px;
-    margin-top: 10px;
-    width: 90%;
-}
-
+.filter-jobs,
 .new-job-container {
     border: 2px solid black;
     border-radius: 8px;
     padding: 16px;
     flex: 1;
-    min-width: 220px;
+    min-width: 0; /* Prevents flex items from overflowing their container */
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
     background-color: rgb(237, 231, 231);
+}
+
+.filter-jobs {
+    text-align: center;
+    justify-content: center;
+}
+
+.filter-jobs input {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 260px;
+    font-size: 16px;
+}
+
+.new-job-container {
+    gap: 10px;
 }
 
 .new-job-container input,
@@ -83,10 +83,11 @@
 .new-job-container button,
 .new-job-container textarea {
     width: 100%;
-    max-width: 220px;
+    max-width: 260px;
     border: 1px solid black;
     border-radius: 5px;
-    padding: 6px;
+    padding: 10px;
+    font-size: 16px;
 }
 
 .new-job-container input::placeholder,
@@ -100,22 +101,49 @@
     text-align: center;
 }
 
-/*Job List*/
+/* Job List */
 
 .content-container {
     border: 2px solid black;
     border-radius: 8px;
-    margin: 10px;
+    margin: 10px 20px;
+    padding: 12px;
     background-color: rgb(237, 231, 231);
     flex: 1; /*pushes header and footer to top and bottom
     - only possible because I used diplay flex on .App*/
 }
 
-/*Task Manager*/
+/* Task Manager */
 
 .task-list-container {
     display: flex;
     align-items: stretch;
     padding: 20px;
     gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* mobile and tablet layout */
+
+@media (max-width: 768px) {
+    .options-container,
+    .task-list-container {
+        flex-direction: column;
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .filter-jobs input,
+    .new-job-container input,
+    .new-job-container select,
+    .new-job-container button,
+    .new-job-container textarea {
+        max-width: 100%; /* Full width inputs for easier tapping on mobile */
+    }
+
+    .content-container {
+        margin: 10px 12px;
+    }
 }
