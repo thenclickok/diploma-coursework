@@ -11,8 +11,8 @@ export function generatepdf(data) {
   //summary section
   doc.text(`Beginning Investment: ${symbol}${data.initialInvestment}`, 10, 30);
   doc.text(`Annual Investment: ${symbol}${data.annualInvestment}`, 10, 40);
-  doc.text(`Return on Investment: ${symbol}${data.expectedReturn}%`, 10, 50);
-  doc.text(`Years of Investment: ${symbol}${data.duration}`, 10, 60);
+  doc.text(`Return on Investment: ${data.expectedReturn}%`, 10, 50);
+  doc.text(`Years of Investment: ${data.duration}`, 10, 60);
 
   let yOffset = 80;
   const linespacing = 10;
@@ -34,7 +34,7 @@ export function generatepdf(data) {
       yOffset + 2 * linespacing,
     );
     doc.text(
-      `Invested Capital: ${result.investedCapital.toFixed(2)}`,
+      `Invested Capital: ${symbol}${result.investedCapital.toFixed(2)}`,
       10,
       yOffset + 3 * linespacing,
     );

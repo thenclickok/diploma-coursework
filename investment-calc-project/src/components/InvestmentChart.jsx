@@ -11,6 +11,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { formatCurrency } from '../util/investments.js';
 
 // Register Chart.js modules
 ChartJS.register(
@@ -23,7 +24,7 @@ ChartJS.register(
   Legend
 );
 
-const InvestmentChart = ({ data, timeframe = "yearly" }) => {
+const InvestmentChart = ({ data, currency = "£", timeframe = "yearly" }) => {
   if (!data || data.length === 0) {
     return null;
   }
@@ -83,7 +84,7 @@ const InvestmentChart = ({ data, timeframe = "yearly" }) => {
       y: {
         ticks: {
           // Format numbers on the y-axis with commas
-          callback: (value) => value.toLocaleString(),
+          callback: (value) => formatCurrency(value, currency),
         },
       },
     },

@@ -7,7 +7,10 @@ import { calculateInvestmentResults } from "./util/investments.js";
 import { generatepdf } from "./util/generatereport.js";
 import './App.css';
 
-//initial input values separated out so I can use these for the reset button in UserInput component
+/*initial input values separated out 
+so I can use these for the reset button 
+in UserInput component*/ 
+
 const INITIAL_USER_INPUT = {
     initialInvestment: 10000,
     annualInvestment: 1200,
@@ -25,10 +28,14 @@ function App() {
   const loadingTimerRef = useRef(null);
 
 
-  /*I used propertyKey instead of inputIdentifier because the first argument in handleChange is the property key from userInput eg 'initialInvestment'*/
+  /*I used propertyKey instead of inputIdentifier because 
+  the first argument in handleChange is the property key from 
+  userInput eg 'initialInvestment'*/
   const handleChange = (propertyKey, newValue) => {
-    /*trigger simultated loading state when user changes input*/
-    /*clear any existing timer to prevent multiple timers running at once*/
+    /*trigger simulated loading state when 
+    user changes input*/
+    /*clear any existing timer to prevent 
+    multiple timers running at once*/
     if (loadingTimerRef.current) {
       clearTimeout(loadingTimerRef.current);
     }
@@ -45,12 +52,12 @@ function App() {
       to clear number before entering a new number*/
       };
     });
-  };
 
-  //simulate calculation delay then turn loading off  
-  loadingTimerRef.current = setTimeout(() => {
-    setIsLoading(false);
-  }, 1000);
+    //simulate calculation delay then turn loading off  
+    loadingTimerRef.current = setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  };
 
    const handleReset = () => {
     setUserInput(INITIAL_USER_INPUT);
@@ -80,7 +87,9 @@ function App() {
   return (
     <>
       <Header title={title} subtitle={subtitle} />
+
       <UserInput userInput={userInput} onChangeInput={handleChange} onReset={handleReset} isValid={isInputValid} currency={currency} onCurrencyChange={setCurrency}/>
+      
       {/*Segmented toggle control for monthly vs yearly option*/}
       <div className="view-toggle-container">
         <div className="view-toggle">
@@ -93,10 +102,14 @@ function App() {
         <div className="spinner-container" role="status" aria-live="polite"><div className="spinner"/><p className="spinner-text">Calculating Results</p></div>) : (
       <>
       <OutputData data={resultData} currency={currency} timeframe={timeframe}/>
-      {resultData.length > 0 && (<button type="button" className="button center" onClick={() => generatepdf({ ...userInput, results: resultData, currency })}>Download PDF</button>) }
-      <InvestmentChart data={resultData} timeframe={timeframe}/>
+
+      <InvestmentChart data={resultData} currency={currency} timeframe={timeframe}/>
+
+      {resultData.length > 0 && (<button type="button" className="button center end" onClick={() => generatepdf({ ...userInput, results: resultData, currency })}>Download PDF</button>) }
+      
       </>
       )}
+
     </>
   );
 }
