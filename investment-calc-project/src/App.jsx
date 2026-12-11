@@ -1,16 +1,22 @@
+/* hooks */
 import { useState, useMemo, useRef } from "react";
+
+/* components */
 import Header from './components/Header.jsx';
 import UserInput from './components/UserInput.jsx';
 import OutputData from './components/OutputData.jsx';
 import InvestmentChart from './components/InvestmentChart.jsx';
+
+/* utilites */
 import { calculateInvestmentResults } from "./util/investments.js";
 import { generatepdf } from "./util/generatereport.js";
+
+/* css */
 import './App.css';
 
-/*initial input values separated out 
-so I can use these for the reset button 
-in UserInput component*/ 
 
+
+//initial input values separated out so I can use these for the reset button in UserInput component*/ 
 const INITIAL_USER_INPUT = {
     initialInvestment: 10000,
     annualInvestment: 1200,
